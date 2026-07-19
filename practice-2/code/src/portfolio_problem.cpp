@@ -39,13 +39,17 @@ bool PortfolioProblem::isValid(const tSolution<double> &solution) {
 tFitness PortfolioProblem::fitness(const tSolution<double> &solution) {
     double risk = 0.0;
     double profit = 0.0;
+    const size_t n = solution.size();
 
-    for (size_t i = 0; i < solution.size(); ++i) {
+    // Optimize: only consider non-zero weights for profit and risk.
+    // This reduces the complexity from O(n^2) to O(k^2) where k is the number of active assets.
+    for (size_t i = 0; i < n; ++i) {
+        if (solution[i] == 0.0) continue;
+        
         profit += solution[i] * m_data.logBenefits[i];
-    }
-
-    for (size_t i = 0; i < solution.size(); ++i) {
-        for (size_t j = 0; j < solution.size(); ++j) {
+        
+        for (size_t j = 0; j < n; ++j) {
+            if (solution[j] == 0.0) continue;
             risk += solution[i] * solution[j] * m_data.covariance[i][j];
         }
     }
