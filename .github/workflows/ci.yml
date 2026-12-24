@@ -18,8 +18,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # practice-4 asks for a CMake older than 3.5, which CMake 4 no longer accepts
       - name: Configure
-        run: cmake -S src/${{ matrix.practice }} -B build -DCMAKE_BUILD_TYPE=Release
+        run: cmake -S src/${{ matrix.practice }} -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
       - name: Build
         run: cmake --build build -j"$(nproc)"
